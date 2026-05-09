@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Your IP</title>
+</head>
+<body>
+  <h2>Your IP:</h2>
+  <p id="ip">Loading...</p>
+
+  <script>
+    fetch('https://api.ipify.org?format=json')
+      .then(response => response.json())
+      .then(data => {
+        document.getElementById('ip').textContent = data.ip;
+      });
+  </script>
+</body>
+</html>
